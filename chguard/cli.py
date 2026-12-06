@@ -631,6 +631,9 @@ def main() -> None:
 
         root = normalize_root(args.save)
 
+        if not root.exists():
+            parser.error(f"save path does not exist: {root}")
+
         with conn:
             if state_exists(conn, args.name):
                 if not args.overwrite:
